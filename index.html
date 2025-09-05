@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Creative Age Calculator</title>
+
+  
+  <link rel="stylesheet" href="style.css">
+
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero" role="banner">
+      <h1 class="title">Creative Age Calculator</h1>
+      <p class="subtitle">Calculate your exact age, see months & days, and find out how many days until your next birthday.</p>
+    </header>
+
+    <section class="calculator" aria-labelledby="calculator-heading">
+      <h2 id="calculator-heading" class="visually-hidden">Age calculator form</h2>
+
+      <!-- Input card -->
+      <form id="ageForm" class="age-form" novalidate aria-describedby="form-help">
+        <div class="field">
+          <label for="birthdate">Your birth date</label>
+          <!-- primary input (most browsers): -->
+          <input type="date" id="birthdate" name="birthdate" required aria-required="true" aria-describedby="birthdate-help" />
+          <small id="birthdate-help" class="hint">Use the date picker or type YYYY-MM-DD</small>
+        </div>
+
+        <!-- Optional manual fallback (JS can show/hide or use if date unsupported) -->
+        <fieldset class="manual-fallback" aria-label="Manual birth date entry">
+          <legend class="visually-hidden">Manual date inputs (fallback)</legend>
+          <div class="row">
+            <div class="field small">
+              <label for="day">Day</label>
+              <input type="number" id="day" name="day" min="1" max="31" inputmode="numeric" placeholder="DD" />
+            </div>
+            <div class="field small">
+              <label for="month">Month</label>
+              <input type="number" id="month" name="month" min="1" max="12" inputmode="numeric" placeholder="MM" />
+            </div>
+            <div class="field small">
+              <label for="year">Year</label>
+              <input type="number" id="year" name="year" min="1900" max="9999" inputmode="numeric" placeholder="YYYY" />
+            </div>
+          </div>
+          <small class="hint">If your browser doesn't support the first date picker, fill these Get Your Desired Result.</small>
+        </fieldset>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button type="submit" id="calculateBtn" class="btn primary">Calculate age</button>
+          <button type="button" id="resetBtn" class="btn" aria-controls="results">Reset</button>
+        </div>
+
+        <p id="form-help" class="sr-only">After entering your birth date, press Calculate to see years, months, days and days until next birthday.</p>
+      </form>
+
+      <!-- Results card (initially hidden — JS will reveal it) -->
+      <aside id="results" class="results" aria-live="polite" hidden>
+        <h3 class="results-title">Your age</h3>
+
+        <div class="age-grid" role="group" aria-label="Age breakdown">
+          <div class="age-item" aria-hidden="false">
+            <div class="age-value" id="yearsValue">--</div>
+            <div class="age-label">Years</div>
+          </div>
+          <div class="age-item">
+            <div class="age-value" id="monthsValue">--</div>
+            <div class="age-label">Months</div>
+          </div>
+          <div class="age-item">
+            <div class="age-value" id="daysValue">--</div>
+            <div class="age-label">Days</div>
+          </div>
+        </div>
+
+        <div class="extra-info">
+          <p class="exact-age">Exact age: <strong id="exactAgeString">—</strong></p>
+
+          <p class="next-birthday">
+            Next birthday: <time id="nextBirthdayDate" datetime="">—</time>
+            (<span id="daysUntilNext">—</span> days)
+          </p>
+
+          <label for="yearProgress" class="visually-hidden">Percent of current year completed</label>
+          <progress id="yearProgress" max="100" value="0" aria-valuemin="0" aria-valuemax="100">
+            0%
+          </progress>
+        </div>
+
+        <!-- Optional small share/copy area (JS can implement) -->
+        <div class="result-actions">
+          <button type="button" id="copyBtn" class="btn" aria-label="Copy result to clipboard">Copy result</button>
+          <button type="button" id="saveBtn" class="btn" aria-label="Save result locally">Save</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+      <small>Built with accessibility in mind — more styling and JS will be added next.</small>
+    </footer>
+  </main>
+
+  <!-- Minimal visual-hidden / accessibility helper styles (no external CSS yet) -->
+  <style>
+    /* NOTE: this tiny block only provides basic screen-reader helpers.
+       Remove or override when you add styles.css. */
+    .visually-hidden, .sr-only {
+      position: absolute !important;
+      height: 1px; width: 1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap;
+    }
+  </style>
+  <script src="app.js"></script>
+</body>
+</html>
